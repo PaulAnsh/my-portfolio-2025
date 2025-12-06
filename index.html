@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow: hidden;
+            height: 100vh;
+            font-weight: 500;
+        }
+
+        /* Background Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #000000;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ffffff;
+        }
+
+        /* Section Container */
+        .sections-container {
+            height: 100vh;
+        }
+
+        section {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 70px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        section.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+            font-weight: 800;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            color: #a0a0a0;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.4s both;
+            color: #c0c0c0;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #ffffff;
+            padding: 1.5rem 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border-radius: 10px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .quote-box p {
+            font-style: italic;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-author {
+            text-align: right;
+            color: #a0a0a0;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.8s both;
+            margin-top: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.05);
+            font-size: 6rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about-text p {
+            color: #c0c0c0;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: #a0a0a0;
+            font-weight: 500;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            margin-top: 4rem;
+        }
+
+        .photo-gallery h3 {
+            text-align: center;
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .photo-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+            padding: 2rem 1.5rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-info {
+            transform: translateY(0);
+        }
+
+        .photo-location {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .photo-description {
+            color: #c0c0c0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: '🏆';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            opacity: 0.05;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .cert-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .cert-issuer {
+            color: #c0c0c0;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .cert-date {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .cert-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .contact-card a {
+            color: #c0c0c0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            color: #ffffff;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.05);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-content h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .blog-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .blog-content p {
+            margin-bottom: 1rem;
+            color: #a0a0a0;
+            font-weight: 500;
+        }
+
+        .read-more {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #c0c0c0;
+        }
+
+        /* Scrollbar */
+        section::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        section::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        section::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav>
+        <ul>
+            <li><a class="nav-link active" data-section="home">Home</a></li>
+            <li><a class="nav-link" data-section="about">About</a></li>
+            <li><a class="nav-link" data-section="certifications">Certifications</a></li>
+            <li><a class="nav-link" data-section="contact">Contact</a></li>
+            <li><a class="nav-link" data-section="blog">Blog</a></li>
+        </ul>
+    </nav>
+
+    <div class="sections-container">
+        <!-- Home -->
+        <section id="home" class="active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Your Name</h1>
+                    <div class="subtitle">Developer • Designer • Creator</div>
+                    <p>Welcome to my digital space. I build beautiful, functional web experiences and share my journey through code, design, and creativity.</p>
+                    
+                    <div class="quote-box">
+                        <p>"Success is not to be pursued; it is to be attracted by the person you become."</p>
+                        <div class="quote-author">— Jim Rohn</div>
+                    </div>
+
+                    <div class="cta-buttons">
+                        <button class="cta-button nav-link" data-section="contact">Get In Touch</button>
+                        <button class="cta-button secondary nav-link" data-section="blog">Read My Blog</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="content-container">
+                <h2>About Me</h2>
+                
+                <div class="about-grid">
+                    <div class="profile-image">🏀</div>
+                    <div class="about-text">
+                        <p>Hello! I'm a passionate developer and creative professional dedicated to building amazing digital experiences. Basketball enthusiast and photography lover.</p>
+                        <p>I specialize in web development, design, and creating innovative solutions that make a difference. When I'm not coding, you'll find me on the court or out shooting landscapes.</p>
+                        <p>Photography is my way of capturing the world's beauty, and basketball keeps me grounded, focused, and competitive.</p>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Web Development</h3>
+                        <p>Building responsive, modern web applications with clean code and best practices.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3>UI/UX Design</h3>
+                        <p>Creating intuitive and beautiful user interfaces that delight users.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📸</div>
+                        <h3>Photography</h3>
+                        <p>Capturing moments and landscapes through the lens of creativity.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🏀</div>
+                        <h3>Basketball</h3>
+                        <p>Teamwork, strategy, and staying focused under pressure.</p>
+                    </div>
+                </div>
+
+                <div class="photo-gallery">
+                    <h3>📸 Travel & Shooting Adventures</h3>
+                    <div class="gallery-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🏔️</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Mountain Range, Colorado</div>
+                                <div class="photo-description">Captured during sunrise at 10,000ft</div>
+                            </div>
+                        </div>
+
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🌊</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Pacific Coast, California</div>
+                                <div class="photo-description">Ocean sunset golden hour shoot</div>
+                            </div>
+                        </div>
+
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🏙️</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Downtown, New York</div>
+                                <div class="photo-description">Urban street photography session</div>
+                            </div>
+                        </div>
+
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🌲</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Forest Trail, Oregon</div>
+                                <div class="photo-description">Morning mist through the trees</div>
+                            </div>
+                        </div>
+
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🏜️</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Desert Valley, Arizona</div>
+                                <div class="photo-description">Landscape at golden hour</div>
+                            </div>
+                        </div>
+
+                        <div class="photo-item">
+                            <div class="photo-placeholder">🌉</div>
+                            <div class="photo-info">
+                                <div class="photo-location">📍 Golden Gate, San Francisco</div>
+                                <div class="photo-description">Bridge shot at twilight</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifications">
+            <div class="content-container">
+                <h2>Certifications & Achievements</h2>
+                
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon">🎓</div>
+                        <h3>AWS Certified Solutions Architect</h3>
+                        <div class="cert-issuer">Amazon Web Services</div>
+                        <div class="cert-date">Issued: January 2024</div>
+                        <span class="cert-badge">Professional</span>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">⚛️</div>
+                        <h3>React Developer Certification</h3>
+                        <div class="cert-issuer">Meta</div>
+                        <div class="cert-date">Issued: March 2024</div>
+                        <span class="cert-badge">Advanced</span>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">🔒</div>
+                        <h3>Certified Ethical Hacker (CEH)</h3>
+                        <div class="cert-issuer">EC-Council</div>
+                        <div class="cert-date">Issued: June 2023</div>
+                        <span class="cert-badge">Expert</span>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">🐍</div>
+                        <h3>Python for Data Science</h3>
+                        <div class="cert-issuer">IBM</div>
+                        <div class="cert-date">Issued: September 2023</div>
+                        <span class="cert-badge">Professional</span>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">☁️</div>
+                        <h3>Google Cloud Professional</h3>
+                        <div class="cert-issuer">Google Cloud</div>
+                        <div class="cert-date">Issued: November 2023</div>
+                        <span class="cert-badge">Professional</span>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">🎯</div>
+                        <h3>UX Design Specialization</h3>
+                        <div class="cert-issuer">Coursera</div>
+                        <div class="cert-date">Issued: February 2024</div>
+                        <span class="cert-badge">Advanced</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="content-container">
+                <h2>Get In Touch</h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <a href="mailto:your.email@example.com">your.email@example.com</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">💼</div>
+                        <h3>LinkedIn</h3>
+                        <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🐱</div>
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🐦</div>
+                        <h3>Twitter</h3>
+                        <a href="https://twitter.com/yourhandle" target="_blank">@yourhandle</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog -->
+        <section id="blog">
+            <div class="content-container">
+                <h2>Latest Blog Posts</h2>
+                
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-image">📝</div>
+                        <div class="blog-content">
+                            <h3>Getting Started with Web Development</h3>
+                            <div class="blog-date">December 1, 2025</div>
+                            <p>Discover the essential tools and technologies you need to begin your journey into web development...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-image">🚀</div>
+                        <div class="blog-content">
+                            <h3>Building Modern Web Applications</h3>
+                            <div class="blog-date">November 28, 2025</div>
+                            <p>Learn how to create fast, responsive, and user-friendly web applications using the latest frameworks...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-image">🎨</div>
+                        <div class="blog-content">
+                            <h3>Design Principles for Developers</h3>
+                            <div class="blog-date">November 25, 2025</div>
+                            <p>Understanding the fundamentals of good design can transform your development projects...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-image">🏀</div>
+                        <div class="blog-content">
+                            <h3>Lessons from Basketball Applied to Coding</h3>
+                            <div class="blog-date">November 20, 2025</div>
+                            <p>How the principles of teamwork and strategy from basketball can make you a better developer...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-image">📸</div>
+                        <div class="blog-content">
+                            <h3>Photography Tips for Developers</h3>
+                            <div class="blog-date">November 15, 2025</div>
+                            <p>Combining technical skills with creative vision to capture stunning photographs...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card">
+                        <div class="blog-image">💡</div>
+                        <div class="blog-content">
+                            <h3>Creative Problem Solving</h3>
+                            <div class="blog-date">November 10, 2025</div>
+                            <p>Develop your problem-solving skills and tackle complex challenges with confidence...</p>
+                            <a href="#" class="read-more">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particlesArray = [];
+        const numberOfParticles = 40;
+
+        for (let i = 0; i < numberOfParticles; i++) {
+            particlesArray.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    const dx = particlesArray[a].x - particlesArray[b].x;
+                    const dy = particlesArray[a].y - particlesArray[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 100) {
+                        const opacity = (1 - distance / 100) * 0.1;
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Section Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetSection = link.getAttribute('data-section');
+                
+                navLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                link.classList.add('active');
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
